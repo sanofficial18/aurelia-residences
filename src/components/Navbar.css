@@ -216,63 +216,63 @@
 }
 
 
-/* MOBILE NAVIGATION FIX */
 
 @media (max-width: 768px) {
 
   .navbar {
-    position: fixed;
+    position: fixed !important;
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 9999;
-    overflow: visible;
+    min-height: 95px;
+    z-index: 99999 !important;
+    overflow: visible !important;
+    background: #f7f4ee;
   }
 
   .navbar.menu-open .nav-links {
     display: flex !important;
-    position: absolute;
-    top: 100%;
+
+    position: fixed !important;
+    top: 95px;
     left: 0;
     right: 0;
     width: 100%;
-    height: auto;
 
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 0;
+    height: auto !important;
+    max-height: calc(100vh - 95px);
+    overflow-y: auto !important;
 
-    padding: 15px 25px 25px;
-    background: #f7f4ee;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
 
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
-    z-index: 9998;
+    padding: 15px 7% 25px;
+    margin: 0;
+
+    background: #f7f4ee !important;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+
+    z-index: 100000 !important;
   }
 
   .navbar.menu-open .nav-links a {
-    display: block;
+    display: block !important;
     width: 100%;
-    padding: 16px 0;
+    padding: 17px 0;
 
     color: #302b25 !important;
-    font-size: 13px;
-    text-decoration: none;
+    font-size: 14px;
 
     border-bottom: 1px solid #e5dccf;
   }
 
-  .navbar.menu-open .nav-links a.active {
-    color: #b49a72 !important;
-  }
-
   .navbar.menu-open .nav-enquire {
-    display: none;
+    display: none !important;
   }
 
   .menu-toggle {
-    position: relative;
-    z-index: 10000;
+    z-index: 100001 !important;
   }
-
 }
+
