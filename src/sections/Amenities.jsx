@@ -1,8 +1,9 @@
 
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight, Plus, Check } from "lucide-react";
 import "./Amenities.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -73,11 +74,8 @@ function Amenities() {
 
   const selectedAmenity = amenitiesData[activeAmenity];
 
-  // Section entrance animation
-
   useEffect(() => {
     const ctx = gsap.context(() => {
-
       gsap.from(".amenities-header > *", {
         y: 40,
         opacity: 0,
@@ -85,60 +83,55 @@ function Amenities() {
         stagger: 0.2,
         ease: "power3.out",
         scrollTrigger: {
-          trigger: ".amenities-section",
-          start: "top 75%"
+          trigger: ".amenities-header",
+          start: "top 80%",
+          once: true
         }
       });
 
       gsap.from(".amenities-list", {
-        x: -40,
+        x: -35,
         opacity: 0,
         duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: ".amenities-main",
-          start: "top 80%"
+          start: "top 85%",
+          once: true
         }
       });
 
       gsap.from(".amenities-visual", {
-        x: 50,
+        x: 35,
         opacity: 0,
-        duration: 1.2,
+        duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: ".amenities-main",
-          start: "top 80%"
+          start: "top 85%",
+          once: true
         }
       });
-
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
-  // Animate image and text whenever an amenity changes
-
   useEffect(() => {
     if (!imageRef.current || !contentRef.current) return;
 
-    const elements = [
-      imageRef.current,
-      contentRef.current
-    ];
-
     gsap.fromTo(
-      elements,
+      [imageRef.current, contentRef.current],
       {
         opacity: 0,
         y: 15,
-        scale: 0.98
+        scale: 0.985
       },
       {
         opacity: 1,
         y: 0,
         scale: 1,
-        duration: 0.65,
+        duration: 0.6,
         stagger: 0.08,
         ease: "power3.out"
       }
@@ -151,10 +144,7 @@ function Amenities() {
       id="amenities"
       ref={sectionRef}
     >
-
       <div className="amenities-container">
-
-        {/* Header */}
 
         <div className="amenities-top">
           <span>03 — THE LIFESTYLE</span>
@@ -163,7 +153,6 @@ function Amenities() {
         </div>
 
         <div className="amenities-header">
-
           <div>
             <p className="amenities-eyebrow">
               <span></span>
@@ -183,24 +172,17 @@ function Amenities() {
             meaningful moments. Experience a lifestyle
             where every day offers something special.
           </p>
-
         </div>
-
-        {/* Interactive content */}
 
         <div className="amenities-main">
 
-          {/* Amenity selection list */}
-
           <div className="amenities-list">
-
             <div className="amenities-list-heading">
               <span>EXPLORE AMENITIES</span>
               <span>06 EXPERIENCES</span>
             </div>
 
             {amenitiesData.map((amenity, index) => (
-
               <button
                 key={amenity.id}
                 className={`amenity-item ${
@@ -209,7 +191,6 @@ function Amenities() {
                 onClick={() => setActiveAmenity(index)}
                 aria-pressed={activeAmenity === index}
               >
-
                 <span className="amenity-number">
                   {amenity.id}
                 </span>
@@ -219,25 +200,22 @@ function Amenities() {
                 </span>
 
                 <span className="amenity-icon">
-                  <Plus size={17} />
+                  {activeAmenity === index ? (
+                    <Check size={17} />
+                  ) : (
+                    <Plus size={17} />
+                  )}
                 </span>
-
               </button>
-
             ))}
 
             <p className="amenities-list-note">
               SELECT AN EXPERIENCE TO DISCOVER MORE
             </p>
-
           </div>
 
-          {/* Active amenity image */}
-
           <div className="amenities-visual">
-
             <div className="amenities-image-wrapper">
-
               <img
                 ref={imageRef}
                 src={selectedAmenity.image}
@@ -254,14 +232,12 @@ function Amenities() {
               <div className="amenities-image-caption">
                 AURELIA EXPERIENCES
               </div>
-
             </div>
 
             <div
               className="amenities-detail"
               ref={contentRef}
             >
-
               <div>
                 <span className="amenity-category">
                   {selectedAmenity.category}
@@ -272,31 +248,24 @@ function Amenities() {
                 <p>{selectedAmenity.description}</p>
               </div>
 
-              <a
-                href="#contact"
+              <Link
+                to="/enquiry"
                 className="amenities-enquire"
                 aria-label={`Enquire about ${selectedAmenity.name}`}
               >
                 <ArrowUpRight size={21} />
-              </a>
-
+              </Link>
             </div>
-
           </div>
-
         </div>
 
-        {/* Bottom strip */}
-
         <div className="amenities-bottom">
-          <p>
-            EVERY MOMENT, BEAUTIFULLY IMAGINED.
-          </p>
+          <p>EVERY MOMENT, BEAUTIFULLY IMAGINED.</p>
 
-          <a href="#contact">
+          <Link to="/enquiry">
             EXPLORE YOUR LIFESTYLE
             <ArrowUpRight size={17} />
-          </a>
+          </Link>
         </div>
 
       </div>

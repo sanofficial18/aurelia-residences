@@ -1,4 +1,8 @@
 
+/* =====================================
+   AURELIA — AMENITIES SECTION
+===================================== */
+
 .amenities-section {
   background: #f7f4ee;
   padding: 120px 8% 105px;
@@ -11,7 +15,7 @@
   margin: auto;
 }
 
-/* Top label */
+/* TOP LABEL */
 
 .amenities-top {
   display: flex;
@@ -33,7 +37,7 @@
   background: #ded4c6;
 }
 
-/* Header */
+/* HEADER */
 
 .amenities-header {
   display: flex;
@@ -60,7 +64,7 @@
 }
 
 .amenities-header h2 {
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-weight: 400;
   font-size: clamp(48px, 6vw, 76px);
   line-height: 1.12;
@@ -69,6 +73,7 @@
 
 .amenities-header h2 em {
   color: #ad9168;
+  font-weight: 400;
 }
 
 .amenities-intro {
@@ -79,7 +84,7 @@
   padding-bottom: 8px;
 }
 
-/* Main layout */
+/* MAIN LAYOUT */
 
 .amenities-main {
   display: grid;
@@ -88,10 +93,11 @@
   align-items: center;
 }
 
-/* Left list */
+/* LEFT LIST */
 
 .amenities-list {
   width: 100%;
+  min-width: 0;
 }
 
 .amenities-list-heading {
@@ -117,20 +123,20 @@
   border-bottom: 1px solid #ded5c9;
   text-align: left;
   color: #81776c;
-  transition: color 0.3s ease;
   cursor: pointer;
+  transition: color 0.35s ease, padding 0.35s ease;
 }
 
 .amenity-number {
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 13px;
   color: #a1875e;
 }
 
 .amenity-name {
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 21px;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s ease, color 0.35s ease;
 }
 
 .amenity-icon {
@@ -140,7 +146,7 @@
   justify-content: center;
   align-items: center;
   color: #a1875e;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s ease;
 }
 
 .amenity-item:hover .amenity-name,
@@ -153,14 +159,20 @@
   transform: rotate(45deg);
 }
 
+.amenity-item:focus-visible {
+  outline: 1px solid #a1875e;
+  outline-offset: 3px;
+}
+
 .amenities-list-note {
   margin-top: 22px;
   color: #a1875e;
   font-size: 8px;
   letter-spacing: 1.7px;
+  line-height: 1.7;
 }
 
-/* Right image */
+/* RIGHT IMAGE */
 
 .amenities-visual {
   min-width: 0;
@@ -179,6 +191,11 @@
   object-fit: cover;
   display: block;
   will-change: transform, opacity;
+  transition: transform 0.8s ease;
+}
+
+.amenities-image-wrapper:hover .amenities-image {
+  transform: scale(1.04);
 }
 
 .amenities-image-overlay {
@@ -211,7 +228,7 @@
   letter-spacing: 2px;
 }
 
-/* Active amenity detail */
+/* AMENITY DETAILS */
 
 .amenities-detail {
   display: flex;
@@ -230,7 +247,7 @@
 
 .amenities-detail h3 {
   margin: 12px 0;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 29px;
   font-weight: 400;
   color: #302b25;
@@ -252,6 +269,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  text-decoration: none;
   transition: background 0.3s ease, transform 0.3s ease;
 }
 
@@ -260,7 +278,7 @@
   transform: translateY(-4px);
 }
 
-/* Bottom */
+/* BOTTOM STRIP */
 
 .amenities-bottom {
   margin-top: 85px;
@@ -285,9 +303,15 @@
   color: #a1875e;
   font-size: 10px;
   letter-spacing: 1.5px;
+  text-decoration: none;
+  transition: gap 0.3s ease;
 }
 
-/* Responsive */
+.amenities-bottom a:hover {
+  gap: 22px;
+}
+
+/* TABLET */
 
 @media (max-width: 1000px) {
   .amenities-section {
@@ -308,13 +332,20 @@
   }
 }
 
+/* MOBILE */
+
 @media (max-width: 768px) {
   .amenities-section {
     padding: 85px 7%;
   }
 
   .amenities-top {
+    gap: 15px;
     margin-bottom: 50px;
+  }
+
+  .amenities-top span {
+    font-size: 8px;
   }
 
   .amenities-header {
@@ -325,43 +356,126 @@
   }
 
   .amenities-header h2 {
-    font-size: 54px;
+    font-size: clamp(45px, 9vw, 58px);
+  }
+
+  .amenities-intro {
+    max-width: 100%;
   }
 
   .amenities-main {
     grid-template-columns: 1fr;
-    gap: 45px;
+    gap: 40px;
   }
 
   .amenity-item {
     min-height: 72px;
   }
 
+  .amenity-name {
+    font-size: 20px;
+  }
+
   .amenities-image-wrapper {
-    height: 380px;
+    height: clamp(280px, 65vw, 420px);
+  }
+
+  .amenities-detail {
+    min-height: auto;
+    padding-top: 24px;
   }
 
   .amenities-bottom {
     margin-top: 55px;
     align-items: flex-start;
     flex-direction: column;
+    gap: 20px;
   }
 }
 
+/* SMALL MOBILE */
+
 @media (max-width: 480px) {
-  .amenities-header h2 {
-    font-size: 45px;
+  .amenities-section {
+    padding: 75px 6%;
   }
 
-  .amenities-image-wrapper {
-    height: 300px;
-  }
-
-  .amenities-detail h3 {
-    font-size: 24px;
+  .amenities-top {
+    margin-bottom: 40px;
   }
 
   .amenities-top span:last-child {
     display: none;
+  }
+
+  .amenities-header h2 {
+    font-size: 45px;
+    letter-spacing: -1.5px;
+  }
+
+  .amenities-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .amenities-list-heading {
+    font-size: 8px;
+  }
+
+  .amenity-item {
+    min-height: 68px;
+    grid-template-columns: 28px 1fr 25px;
+    gap: 8px;
+  }
+
+  .amenity-name {
+    font-size: 17px;
+  }
+
+  .amenities-image-wrapper {
+    height: 290px;
+  }
+
+  .amenities-image-caption {
+    left: 18px;
+    bottom: 18px;
+  }
+
+  .amenities-image-number {
+    right: 18px;
+    top: 18px;
+  }
+
+  .amenities-detail {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .amenities-detail h3 {
+    font-size: 23px;
+  }
+
+  .amenities-detail p {
+    font-size: 11px;
+  }
+
+  .amenities-enquire {
+    width: 42px;
+    height: 42px;
+  }
+
+  .amenities-bottom p {
+    font-size: 8px;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .amenities-section *,
+  .amenities-section *::before,
+  .amenities-section *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

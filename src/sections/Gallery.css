@@ -448,6 +448,27 @@
   .lightbox-next {
     right: 8px;
   }
+
+  .gallery-intro {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.gallery-filter-label {
+  font-size: 11px;
+}
+
+.gallery-filter-buttons button {
+  font-size: 12px;
+}
+
+.gallery-card-info span {
+  font-size: 19px;
+}
+
+.gallery-card-category {
+  font-size: 9px;
+}
 }
 
 @media (max-width: 480px) {
@@ -486,4 +507,29 @@
     width: 38px;
     height: 38px;
   }
+
+  .gallery-heading h2 {
+  font-size: 43px;
+}
+
+.gallery-intro {
+  font-size: 14px;
+}
+
+.gallery-card-info span {
+  font-size: 20px;
+}
+
+.gallery-filter-buttons button {
+  font-size: 11px;
+  padding: 10px 12px;
+}
+
+.lightbox-caption h3 {
+  font-size: 21px;
+}
+
+.lightbox-caption p {
+  font-size: 12px;
+}
 }

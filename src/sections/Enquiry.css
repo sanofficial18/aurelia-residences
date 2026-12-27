@@ -107,11 +107,10 @@
   font-weight: 400;
   margin: 15px 0 10px;
 }
-
 .enquiry-form-heading p {
   color: #81776c;
-  font-size: 12px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.9;
   margin-bottom: 35px;
 }
 
@@ -138,7 +137,7 @@
 
 .enquiry-field label {
   color: #8e7958;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1.5px;
 }
 
@@ -150,11 +149,11 @@
   border-bottom: 1px solid #d5caba;
   border-radius: 0;
   outline: none;
-  padding: 13px 0;
+  padding: 15px 0;
   background: transparent;
   color: #302b25;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 15px;
   transition: border-color 0.3s ease;
 }
 
@@ -213,7 +212,7 @@
   border: 1px solid #b49a72;
   background: #b49a72;
   color: white;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1.5px;
   cursor: pointer;
   transition: all 0.35s ease;
@@ -292,12 +291,11 @@
 .contact-card-content h3 em {
   color: #c1a779;
 }
-
 .contact-card-content p {
   max-width: 300px;
   color: #c4bcb1;
-  font-size: 12px;
-  line-height: 2;
+  font-size: 14px;
+  line-height: 1.9;
   margin-bottom: 30px;
 }
 
@@ -390,7 +388,26 @@
   .enquiry-contact-card {
     min-height: 450px;
   }
+
+    .enquiry-intro {
+    font-size: 15px;
+  }
+
+  .enquiry-field label {
+    font-size: 11px;
+  }
+
+  .enquiry-field input,
+  .enquiry-field select,
+  .enquiry-field textarea {
+    font-size: 15px;
+  }
+
+  .contact-card-content p {
+    font-size: 14px;
+  }
 }
+
 
 @media (max-width: 480px) {
   .enquiry-heading h2 {
@@ -422,4 +439,51 @@
   .contact-card-content h3 {
     font-size: 38px;
   }
+
+   .enquiry-heading h2 {
+    font-size: 43px;
+  }
+
+  .enquiry-form-heading h3 {
+    font-size: 30px;
+  }
+
+  .enquiry-field input,
+  .enquiry-field select,
+  .enquiry-field textarea {
+    font-size: 14px;
+  }
+
+  .contact-card-content p {
+    font-size: 14px;
+  }
+}
+
+/* Improve contact card readability */
+
+.enquiry-top span,
+.enquiry-eyebrow {
+  font-size: 12px;
+}
+
+.contact-card-label {
+  font-size: 11px;
+}
+
+.contact-card-content > span {
+  font-size: 10px;
+}
+
+.contact-card-content h3 {
+  font-size: clamp(38px, 4vw, 52px);
+}
+
+.contact-card-content p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.whatsapp-button {
+  font-size: 12px;
+  padding: 19px 20px;
 }

@@ -1,4 +1,8 @@
 
+/* =====================================
+   AURELIA — RESIDENCES
+===================================== */
+
 .residences-section {
   background: #eee7dc;
   padding: 120px 8% 100px;
@@ -40,7 +44,7 @@
   justify-content: space-between;
   align-items: end;
   gap: 50px;
-  margin-bottom: 65px;
+  margin-bottom: 55px;
 }
 
 .residences-eyebrow {
@@ -79,23 +83,95 @@
   padding-bottom: 8px;
 }
 
-/* Cards grid */
+/* =====================================
+   SEARCH AND FILTERS
+===================================== */
+
+.residences-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 35px;
+  padding: 20px 0;
+  border-top: 1px solid #d3c6b5;
+  border-bottom: 1px solid #d3c6b5;
+}
+
+.residence-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 280px;
+  color: #a1875e;
+}
+
+.residence-search input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #302b25;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 10px 0;
+}
+
+.residence-search input::placeholder {
+  color: #998d7e;
+}
+
+.residence-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.residence-filters button {
+  border: 1px solid #cfc1ad;
+  background: transparent;
+  color: #766957;
+  padding: 11px 20px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.residence-filters button:hover,
+.residence-filters button.active {
+  background: #b49a72;
+  color: #fff;
+  border-color: #b49a72;
+}
+
+/* =====================================
+   PROPERTY GRID
+===================================== */
 
 .residences-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .residence-card {
   min-width: 0;
+  background: #f7f4ee;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.4s ease;
+}
+
+.residence-card:hover {
+  box-shadow: 0 18px 45px rgba(68, 53, 35, 0.09);
 }
 
 /* Images */
 
 .residence-image-wrapper {
-  height: 430px;
+  height: 350px;
   position: relative;
   overflow: hidden;
   background: #d6cbbb;
@@ -118,7 +194,7 @@
   top: 20px;
   left: 20px;
   padding: 10px 13px;
-  background: rgba(247, 244, 238, 0.92);
+  background: rgba(247, 244, 238, 0.94);
   color: #6d604f;
   font-size: 8px;
   letter-spacing: 1.5px;
@@ -131,6 +207,7 @@
   color: white;
   font-family: 'Playfair Display', serif;
   font-size: 18px;
+  text-shadow: 0 1px 5px rgba(0,0,0,0.3);
 }
 
 .residence-image-link {
@@ -151,10 +228,15 @@
   background: #92784f;
 }
 
-/* Card content */
+/* =====================================
+   PROPERTY INFORMATION
+===================================== */
 
 .residence-info {
-  padding: 27px 3px 15px;
+  padding: 27px 23px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .residence-type {
@@ -167,6 +249,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   margin: 15px 0;
 }
 
@@ -178,6 +261,7 @@
 }
 
 .residence-title-arrow {
+  flex-shrink: 0;
   color: #a1875e;
   transition: transform 0.3s ease;
 }
@@ -186,28 +270,114 @@
   transform: translate(4px, -4px);
 }
 
-.residence-info p {
+.residence-info > p {
   font-size: 12px;
   line-height: 1.9;
   color: #81776c;
   min-height: 68px;
 }
 
+/* Property specifications */
+
+.residence-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 20px 0;
+  margin-top: 15px;
+  border-top: 1px solid #e2d9cc;
+  border-bottom: 1px solid #e2d9cc;
+}
+
+.residence-specs span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #726657;
+  font-size: 10px;
+}
+
+.residence-specs svg {
+  color: #a1875e;
+  flex-shrink: 0;
+}
+
+/* Price */
+
+.residence-price {
+  padding: 20px 0 15px;
+}
+
+.residence-price > span {
+  color: #a1875e;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.residence-price h4 {
+  margin-top: 8px;
+  color: #302b25;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+/* Enquiry link */
+
 .residence-details {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   border-top: 1px solid #d2c5b4;
   padding-top: 19px;
-  margin-top: 25px;
+  margin-top: auto;
   color: #574b3c;
   font-size: 9px;
   letter-spacing: 1.2px;
+  text-decoration: none;
+  transition: color 0.3s ease;
 }
 
-.residence-details span {
-  font-size: 17px;
+.residence-details svg {
   color: #a1875e;
+  transition: transform 0.3s ease;
+}
+
+.residence-details:hover {
+  color: #a1875e;
+}
+
+.residence-details:hover svg {
+  transform: translate(4px, -4px);
+}
+
+/* Empty search result */
+
+.residence-empty {
+  grid-column: 1 / -1;
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.residence-empty h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 30px;
+}
+
+.residence-empty p {
+  margin: 12px 0 20px;
+  color: #81776c;
+  font-size: 12px;
+}
+
+.residence-empty button {
+  padding: 12px 22px;
+  border: 1px solid #b49a72;
+  background: #b49a72;
+  color: white;
+  cursor: pointer;
 }
 
 /* Bottom strip */
@@ -235,60 +405,119 @@
   color: #a1875e;
   font-size: 10px;
   letter-spacing: 1.5px;
+  text-decoration: none;
 }
 
-/* Responsive */
+.residence-disclaimer {
+  margin-top: 18px;
+  color: #948879;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+/* =====================================
+   TABLET
+===================================== */
 
 @media (max-width: 1000px) {
+
   .residences-section {
     padding-left: 6%;
     padding-right: 6%;
   }
 
   .residences-grid {
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
   }
 
   .residence-image-wrapper {
-    height: 350px;
+    height: 330px;
   }
 
   .residence-title-row h3 {
-    font-size: 21px;
+    font-size: 22px;
   }
+
+  .residences-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
 }
 
+/* =====================================
+   MOBILE
+===================================== */
+
 @media (max-width: 768px) {
+
   .residences-section {
     padding: 85px 7%;
   }
 
   .residences-top {
     margin-bottom: 50px;
+    gap: 12px;
+  }
+
+  .residences-top span {
+    font-size: 8px;
   }
 
   .residences-heading {
     flex-direction: column;
     align-items: flex-start;
     gap: 25px;
-    margin-bottom: 45px;
+    margin-bottom: 40px;
   }
 
   .residences-heading h2 {
     font-size: 54px;
   }
 
+  .residences-intro {
+    max-width: 100%;
+  }
+
+  .residences-toolbar {
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+
+  .residence-search {
+    width: 100%;
+  }
+
+  .residence-filters {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .residence-filters button {
+    flex: 1;
+    padding: 12px 9px;
+  }
+
   .residences-grid {
     grid-template-columns: 1fr;
-    gap: 45px;
+    gap: 35px;
   }
 
   .residence-image-wrapper {
-    height: 430px;
+    height: 400px;
   }
 
-  .residence-info p {
+  .residence-info {
+    padding: 25px 20px;
+  }
+
+  .residence-info > p {
     min-height: auto;
+  }
+
+  .residence-specs {
+    gap: 15px;
   }
 
   .residences-bottom {
@@ -296,18 +525,58 @@
     align-items: flex-start;
     flex-direction: column;
   }
+
 }
 
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
 @media (max-width: 480px) {
-  .residence-image-wrapper {
-    height: 350px;
+
+  .residences-section {
+    padding: 75px 6%;
   }
 
   .residences-heading h2 {
-    font-size: 45px;
+    font-size: 43px;
   }
 
   .residences-top span:last-child {
     display: none;
   }
+
+  .residence-image-wrapper {
+    height: 310px;
+  }
+
+  .residence-title-row h3 {
+    font-size: 23px;
+  }
+
+  .residence-info {
+    padding: 23px 17px;
+  }
+
+  .residence-specs {
+    gap: 12px;
+  }
+
+  .residence-specs span {
+    font-size: 9px;
+  }
+
+  .residence-price h4 {
+    font-size: 23px;
+  }
+
+  .residence-filters button {
+    font-size: 8px;
+    padding: 11px 6px;
+  }
+
+  .residences-bottom p {
+    line-height: 1.8;
+  }
+
 }

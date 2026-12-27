@@ -43,8 +43,8 @@
   display: flex;
   align-items: center;
   gap: 13px;
-  font-size: 10px;
-  letter-spacing: 4px;
+  font-size: 12px;
+  letter-spacing: 3px;
   color: #e6d2b2;
   margin-bottom: 30px;
 }
@@ -80,10 +80,10 @@
 }
 
 .hero-description {
-  max-width: 450px;
+  max-width: 480px;
   margin-top: 28px;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 16px;
   line-height: 1.9;
   letter-spacing: 0.3px;
 }
@@ -99,13 +99,14 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 17px 25px;
+  padding: 18px 27px;
   background: var(--champagne);
   color: white;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.5px;
   transition: all 0.3s ease;
 }
+
 
 .hero-button:hover {
   background: #9a8059;
@@ -114,7 +115,7 @@
 
 .hero-text-link {
   color: white;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1.5px;
   border-bottom: 1px solid rgba(255,255,255,0.6);
   padding-bottom: 7px;
@@ -129,7 +130,7 @@
   justify-content: space-between;
   align-items: center;
   z-index: 2;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 2px;
   color: rgba(255,255,255,0.8);
 }
@@ -180,13 +181,9 @@
   }
 
 .hero-title {
-  display: flex;
-  flex-direction: column;
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(54px, 7.5vw, 105px);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -2px;
+  font-size: clamp(48px, 10vw, 68px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
   overflow: visible;
 }
 
@@ -198,25 +195,37 @@
   font-style: italic;
   color: #e4d2b5;
 }
+
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+}
+
+.hero-description {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hero-button,
+.hero-text-link {
+  font-size: 11px;
+}
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: clamp(43px, 11vw, 54px);
+  }
+
   .hero-description {
-    font-size: 13px;
+    font-size: 14px;
   }
 
-  .hero-actions {
-    flex-wrap: wrap;
-    gap: 22px;
+  .hero-button {
+    padding: 15px 20px;
   }
 
-  .hero-bottom {
-    bottom: 22px;
-  }
-
-  .hero-location,
-  .hero-index {
-    display: none;
-  }
-
-  .scroll-indicator {
-    margin: auto;
+  .hero-eyebrow {
+    font-size: 9px;
   }
 }

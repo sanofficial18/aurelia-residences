@@ -74,11 +74,10 @@
 .location-intro {
   max-width: 370px;
   color: #81776c;
-  font-size: 13px;
-  line-height: 2;
+  font-size: 15px;
+  line-height: 1.9;
   padding-bottom: 8px;
 }
-
 /* Main layout */
 
 .location-main {
@@ -269,8 +268,8 @@
 
 .location-selected-info p {
   color: #81776c;
-  font-size: 11px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.9;
 }
 
 /* Bottom */
@@ -363,6 +362,22 @@
     align-items: flex-start;
     flex-direction: column;
   }
+
+.location-intro {
+  font-size: 15px;
+}
+
+.location-item-content strong {
+  font-size: 19px;
+}
+
+.location-item-content small {
+  font-size: 10px;
+}
+
+.location-selected-info p {
+  font-size: 14px;
+}
 }
 
 @media (max-width: 480px) {
@@ -386,4 +401,24 @@
   .location-item-content strong {
     font-size: 16px;
   }
+
+  .location-header h2 {
+  font-size: 43px;
+}
+
+.location-item-content strong {
+  font-size: 18px;
+}
+
+.location-map-label {
+  font-size: 10px;
+}
+
+.location-map-footer {
+  font-size: 9px;
+}
+
+.location-disclaimer {
+  font-size: 9px;
+}
 }

@@ -155,8 +155,8 @@
 .about-description {
   max-width: 480px;
   color: #746c62;
-  font-size: 13px;
-  line-height: 2;
+  font-size: 15px;
+  line-height: 1.9;
   margin-bottom: 20px;
 }
 
@@ -219,7 +219,7 @@
 .highlight-card p {
   max-width: 300px;
   color: #82796e;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.9;
 }
 
@@ -282,8 +282,20 @@
     gap: 35px;
     margin-top: 70px;
   }
+
+
+.about-description {
+  font-size: 15px;
 }
 
+.about-link {
+  font-size: 12px;
+}
+
+.highlight-card p {
+  font-size: 14px;
+}
+}
 @media (max-width: 480px) {
   .about-image-wrapper {
     height: 360px;
@@ -292,4 +304,18 @@
   .about-heading {
     font-size: 43px;
   }
+
+  .about-description {
+  font-size: 14px;
+  line-height: 1.85;
 }
+
+.highlight-card h3 {
+  font-size: 24px;
+}
+
+.highlight-card p {
+  font-size: 14px;
+}
+}
+
