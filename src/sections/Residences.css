@@ -1,0 +1,313 @@
+
+.residences-section {
+  background: #eee7dc;
+  padding: 120px 8% 100px;
+  color: #302b25;
+  overflow: hidden;
+}
+
+.residences-container {
+  max-width: 1450px;
+  margin: auto;
+}
+
+/* Top label */
+
+.residences-top {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 75px;
+}
+
+.residences-top span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #82776a;
+  white-space: nowrap;
+}
+
+.residences-top-line {
+  height: 1px;
+  flex: 1;
+  background: #d3c6b5;
+}
+
+/* Heading */
+
+.residences-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 50px;
+  margin-bottom: 65px;
+}
+
+.residences-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a1875e;
+  margin-bottom: 25px;
+}
+
+.residences-eyebrow span {
+  width: 35px;
+  height: 1px;
+  background: #b49a72;
+}
+
+.residences-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1.13;
+  font-weight: 400;
+  letter-spacing: -2px;
+}
+
+.residences-heading h2 em {
+  color: #ad9168;
+}
+
+.residences-intro {
+  max-width: 370px;
+  color: #81776c;
+  font-size: 13px;
+  line-height: 2;
+  padding-bottom: 8px;
+}
+
+/* Cards grid */
+
+.residences-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  align-items: start;
+}
+
+.residence-card {
+  min-width: 0;
+}
+
+/* Images */
+
+.residence-image-wrapper {
+  height: 430px;
+  position: relative;
+  overflow: hidden;
+  background: #d6cbbb;
+}
+
+.residence-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.residence-card:hover .residence-image {
+  transform: scale(1.07);
+}
+
+.residence-tag {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 10px 13px;
+  background: rgba(247, 244, 238, 0.92);
+  color: #6d604f;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.residence-id {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+}
+
+.residence-image-link {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  height: 48px;
+  width: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #b49a72;
+  color: white;
+  transition: background 0.3s ease;
+}
+
+.residence-image-link:hover {
+  background: #92784f;
+}
+
+/* Card content */
+
+.residence-info {
+  padding: 27px 3px 15px;
+}
+
+.residence-type {
+  color: #a1875e;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.residence-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 15px 0;
+}
+
+.residence-title-row h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 25px;
+  color: #383127;
+}
+
+.residence-title-arrow {
+  color: #a1875e;
+  transition: transform 0.3s ease;
+}
+
+.residence-card:hover .residence-title-arrow {
+  transform: translate(4px, -4px);
+}
+
+.residence-info p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #81776c;
+  min-height: 68px;
+}
+
+.residence-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #d2c5b4;
+  padding-top: 19px;
+  margin-top: 25px;
+  color: #574b3c;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.residence-details span {
+  font-size: 17px;
+  color: #a1875e;
+}
+
+/* Bottom strip */
+
+.residences-bottom {
+  margin-top: 80px;
+  padding-top: 25px;
+  border-top: 1px solid #d3c6b5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.residences-bottom p {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #82776a;
+}
+
+.residences-bottom a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #a1875e;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+  .residences-section {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .residences-grid {
+    gap: 18px;
+  }
+
+  .residence-image-wrapper {
+    height: 350px;
+  }
+
+  .residence-title-row h3 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 768px) {
+  .residences-section {
+    padding: 85px 7%;
+  }
+
+  .residences-top {
+    margin-bottom: 50px;
+  }
+
+  .residences-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    margin-bottom: 45px;
+  }
+
+  .residences-heading h2 {
+    font-size: 54px;
+  }
+
+  .residences-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .residence-image-wrapper {
+    height: 430px;
+  }
+
+  .residence-info p {
+    min-height: auto;
+  }
+
+  .residences-bottom {
+    margin-top: 55px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .residence-image-wrapper {
+    height: 350px;
+  }
+
+  .residences-heading h2 {
+    font-size: 45px;
+  }
+
+  .residences-top span:last-child {
+    display: none;
+  }
+}
